@@ -5115,6 +5115,8 @@ def main():
     path = os.path.join(out, "entry.png")
     with open(path, "wb") as f:
         f.write(data)
+    assert os.path.getsize(path) == len(data), "short write"
+    assert os.path.getsize(path) <= 1048576, "over the 1 MiB cap"
 
 
 if __name__ == "__main__":
